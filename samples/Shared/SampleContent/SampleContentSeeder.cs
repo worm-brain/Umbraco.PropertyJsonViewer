@@ -20,7 +20,7 @@ namespace PropertyJsonViewer.Samples.SampleContent;
 /// <remarks>
 /// Keys are fixed so e2e tests and manual checks can find the page and its block by key.
 /// </remarks>
-public sealed class SampleContentSeeder(
+public sealed partial class SampleContentSeeder(
     IRuntimeState runtimeState,
     IContentTypeService contentTypeService,
     IDataTypeService dataTypeService,
@@ -40,6 +40,9 @@ public sealed class SampleContentSeeder(
         "5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a05"
     );
     private static readonly Guid BlockContentKey = new("5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a06");
+
+    // The layout item's own key; only Umbraco 19 stores one (SampleContentSeeder.V19.cs).
+    private static readonly Guid BlockLayoutKey = new("5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a07");
 
     /// <inheritdoc />
     public async Task HandleAsync(
@@ -175,10 +178,13 @@ public sealed class SampleContentSeeder(
             );
     }
 
-    // The stored block list format (Umbraco 15+): layout, content data and the expose list.
+    // The stored block list format (Umbraco 15+): layout, content data and the expose list. The layout item's
+    // shape depends on the major (BlockLayoutItem, in SampleContentSeeder.V17.cs / .V19.cs).
+    private static partial string BlockLayoutItem();
+
     private static string BlockListValue() => $$"""
         {
-          "layout": { "Umbraco.BlockList": [ { "contentKey": "{{BlockContentKey}}" } ] },
+          "layout": { "Umbraco.BlockList": [ {{BlockLayoutItem()}} ] },
           "contentData": [
             {
               "key": "{{BlockContentKey}}",
