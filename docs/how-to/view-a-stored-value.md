@@ -34,3 +34,9 @@ drawer shows only the **Editor** tab and says so.
 ![The drawer for a property inside a block, showing only the Editor tab and an explanation](../images/block-property.png)
 
 To see the stored value, choose **View raw value** on the block list or block grid property itself.
+
+## Library elements
+
+On Umbraco 19, a property of a reusable Library element, opened from the Library section, also shows only the
+**Editor** tab. The drawer says the property belongs to a Library element: stored values can only be read for
+document properties.

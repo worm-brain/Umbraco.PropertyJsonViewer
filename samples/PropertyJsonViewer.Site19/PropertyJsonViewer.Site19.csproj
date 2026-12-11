@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!--
+    Umbraco 19 sample site for developing and testing the package. Not packed. Like the 19 project template it has
+    no Views folder and relies on no generated models (ModelsMode defaults to Nothing on 19), ADR 0006.
+  -->
+  <PropertyGroup>
+    <!-- The Umbraco major this site runs on; a build for another major skips it (Directory.Build.targets). -->
+    <SampleUmbracoMajor>19</SampleUmbracoMajor>
+    <!-- Disable compression: the backoffice files are precompressed and dotnet must not handle them. -->
+    <CompressionEnabled>false</CompressionEnabled>
+    <!-- Sample code is not shipped, so it does not need XML docs. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms" />
+    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
+  </ItemGroup>
+
+  <!--
+    Patched versions of Umbraco's transitive dependencies (Directory.Packages.props). Remove once Umbraco ships them.
+    Microsoft.Bcl.Cryptography is pinned on every major, at a version per major; the rest on 17 and 18 only.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'">
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="MessagePack" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Opt-in to app-local ICU to ensure consistent globalization APIs across different platforms -->
+    <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" />
+    <RuntimeHostConfigurationOption
+      Include="System.Globalization.AppLocalIcu"
+      Value="72.1.0.3"
+      Condition="$(RuntimeIdentifier.StartsWith('linux')) or $(RuntimeIdentifier.StartsWith('win')) or ('$(RuntimeIdentifier)' == '' and !$([MSBuild]::IsOSPlatform('osx')))"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Seeded test content is shared by every sample site. The stand-in third-party editor is copied into each site's wwwroot/App_Plugins/SampleThirdParty: Umbraco's package manifest reader cannot open linked files. -->
+    <Compile Include="..\Shared\**\*.cs" Link="Shared\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Umbraco.Community.PropertyJsonViewer\Umbraco.Community.PropertyJsonViewer.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Razor files are needed for the backoffice to work correctly -->
+    <CopyRazorGenerateFilesToPublishDirectory>true</CopyRazorGenerateFilesToPublishDirectory>
+    <!-- Remove RazorCompileOnBuild and RazorCompileOnPublish when not using ModelsMode InMemoryAuto -->
+    <RazorCompileOnBuild>false</RazorCompileOnBuild>
+    <RazorCompileOnPublish>false</RazorCompileOnPublish>
+  </PropertyGroup>
+</Project>

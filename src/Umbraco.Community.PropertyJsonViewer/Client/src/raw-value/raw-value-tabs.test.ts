@@ -7,11 +7,15 @@ describe("availableTabs", () => {
   });
 
   it("offers only Editor for a property inside a block", () => {
-    expect(availableTabs("element")).toEqual(["editor"]);
+    expect(availableTabs("block")).toEqual(["editor"]);
+  });
+
+  it("offers only Editor for a property of a Library element", () => {
+    expect(availableTabs("library-element")).toEqual(["editor"]);
   });
 
   it("offers only Editor for a media property", () => {
-    expect(availableTabs("media")).toEqual(["editor"]);
+    expect(availableTabs("other")).toEqual(["editor"]);
   });
 });
 

@@ -17,7 +17,8 @@ the drawer is open.
 ## Reading the difference
 
 Some differences are normal. Many property editors convert the stored value into a richer shape for editing, then
-back again on save. A block list, for example, stores each layout item as just a `contentKey`, but its editor adds
+back again on save. A block list, for example, stores each layout item as just a `contentKey` (and, from Umbraco 19, the item's own
+`key`), but its editor adds
 `$type`, `contentUdi` and `settingsKey` to each one. [Stored values and editor values](../explanation/stored-and-editor-values.md)
 explains why.
 
