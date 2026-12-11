@@ -56,9 +56,9 @@ public sealed class SampleContentSeeder(
         }
 
         Guid user = Constants.Security.SuperUserKey;
-        IDataType textstring =
-            await dataTypeService.GetAsync(Constants.DataTypes.Guids.TextstringGuid)
-            ?? throw new InvalidOperationException("The default Textstring data type is missing.");
+        IDataType textstring = await dataTypeService.GetAsync(
+            Constants.DataTypes.Guids.TextstringGuid
+        ) ?? throw new InvalidOperationException("The default Textstring data type is missing.");
 
         // Element type used inside the block list.
         var blockType = new ContentType(shortStringHelper, Constants.System.Root)
@@ -176,21 +176,20 @@ public sealed class SampleContentSeeder(
     }
 
     // The stored block list format (Umbraco 15+): layout, content data and the expose list.
-    private static string BlockListValue() =>
-        $$"""
+    private static string BlockListValue() => $$"""
+        {
+          "layout": { "Umbraco.BlockList": [ { "contentKey": "{{BlockContentKey}}" } ] },
+          "contentData": [
             {
-              "layout": { "Umbraco.BlockList": [ { "contentKey": "{{BlockContentKey}}" } ] },
-              "contentData": [
-                {
-                  "key": "{{BlockContentKey}}",
-                  "contentTypeKey": "{{BlockTypeKey}}",
-                  "values": [ { "alias": "title", "value": "A title inside a block" } ]
-                }
-              ],
-              "settingsData": [],
-              "expose": [ { "contentKey": "{{BlockContentKey}}", "culture": null, "segment": null } ]
+              "key": "{{BlockContentKey}}",
+              "contentTypeKey": "{{BlockTypeKey}}",
+              "values": [ { "alias": "title", "value": "A title inside a block" } ]
             }
-            """;
+          ],
+          "settingsData": [],
+          "expose": [ { "contentKey": "{{BlockContentKey}}", "culture": null, "segment": null } ]
+        }
+        """;
 }
 
 /// <summary>Registers <see cref="SampleContentSeeder"/>.</summary>
