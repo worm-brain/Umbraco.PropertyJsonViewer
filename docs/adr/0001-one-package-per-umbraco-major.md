@@ -1,6 +1,6 @@
 # 0001 One package per Umbraco major, built from one source tree
 
-Status: accepted (2026-10-12)
+Status: accepted (2026-10-12). Amended by [0006](0006-add-an-umbraco-19-line-on-net-11.md).
 
 ## Context
 
