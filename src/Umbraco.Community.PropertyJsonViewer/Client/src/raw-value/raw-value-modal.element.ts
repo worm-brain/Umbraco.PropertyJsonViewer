@@ -102,7 +102,7 @@ export class RawValueModalElement extends UmbModalBaseElement<RawValueModalData,
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.#tabs = availableTabs(this.data?.entityType ?? "");
+    this.#tabs = availableTabs(this.data?.owner ?? "other");
     this._tab = initialTab(this.#tabs, rememberedTab);
     this.#visitedTabs.add(this._tab);
     // Only a document property has a stored value of its own to ask for (ADR 0003).
@@ -212,11 +212,19 @@ export class RawValueModalElement extends UmbModalBaseElement<RawValueModalData,
 
   #renderNoStoredValueNote() {
     if (this.#tabs.includes("stored")) return nothing;
-    const message =
-      this.data?.entityType === "element"
-        ? html`This property is inside a block, so it has no stored value of its own: it is stored inside the parent
-            block property's value. Use <strong>View raw value</strong> on that property to see it.`
-        : html`Stored values can only be read for document properties.`;
+    let message;
+    switch (this.data?.owner) {
+      case "block":
+        message = html`This property is inside a block, so it has no stored value of its own: it is stored inside the
+          parent block property's value. Use <strong>View raw value</strong> on that property to see it.`;
+        break;
+      case "library-element":
+        message = html`This property belongs to a Library element. Stored values can only be read for document
+        properties, so only the editor value is shown.`;
+        break;
+      default:
+        message = html`Stored values can only be read for document properties.`;
+    }
     return html`<uui-box class="note" headline="No stored value"><p>${message}</p></uui-box>`;
   }
 
