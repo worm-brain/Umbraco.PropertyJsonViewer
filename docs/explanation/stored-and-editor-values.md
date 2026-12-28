@@ -18,8 +18,8 @@ sight unless you query the database.
 The two conversions exist so the editor can work with something convenient while storage stays compact and stable.
 Typical differences:
 
-- **Block lists and grids** store a minimal layout (each item is a `contentKey`) and add type information and
-  older ID fields in the editor.
+- **Block lists and grids** store a minimal layout (each item is a `contentKey`, plus the item's own `key` from
+  Umbraco 19) and add type information and older ID fields in the editor.
 - **Pickers** may store keys or UDIs and show richer objects.
 - **Rich text** stores markup and blocks in one structure that the editor splits apart.
 

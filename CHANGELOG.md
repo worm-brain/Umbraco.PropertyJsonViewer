@@ -1,10 +1,20 @@
 # Changelog
 
 All notable changes to this package are recorded here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow one line per Umbraco major (17.x, 18.x),
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow one line per Umbraco major (17.x, 18.x, 19.x),
 released together under one heading.
 
 ## [Unreleased]
+
+### Added
+
+- A `19.x` package line for Umbraco 19, on .NET 11. 19 is a short-term-support release; the 17 and 18 lines are
+  unchanged.
+
+### Fixed
+
+- 19 only: a property of a reusable Library element no longer says it is "inside a block". The drawer shows its
+  Editor tab and says stored values can only be read for document properties.
 
 ## [17.0.0] and [18.0.0] - 2026-11-24
 

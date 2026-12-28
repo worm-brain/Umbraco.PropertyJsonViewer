@@ -1,5 +1,6 @@
 import { UmbModalToken } from "@umbraco-cms/backoffice/modal";
 import { RAW_VALUE_MODAL_ALIAS } from "./constants.js";
+import type { PropertyOwner } from "./property-owner.js";
 
 /** What the "View raw value" action knows about the property when it opens the drawer. */
 export interface RawValueModalData {
@@ -14,12 +15,12 @@ export interface RawValueModalData {
   editorUiAlias: string;
   /** The property editor schema alias, for example `Umbraco.BlockList`, when the UI declares one. */
   editorSchemaAlias: string | undefined;
+  /** What the property belongs to (ADR 0003, ADR 0007); only a document property has Stored and Diff tabs. */
+  owner: PropertyOwner;
   /**
-   * Entity type of the nearest property dataset: `document` for a document property, `element` for a
-   * property inside a block (ADR 0003).
+   * Key of the nearest property dataset's entity (the document key for a document property), or null when it has
+   * none yet.
    */
-  entityType: string;
-  /** Key of that entity (the document key for a document property), or null when it has none yet. */
   unique: string | null;
 }
 

@@ -11,3 +11,5 @@ superseded.
 | [0003](0003-tell-document-properties-from-block-properties.md) | Tell document properties from block properties by the property dataset's entity type |
 | [0004](0004-read-permission-and-kill-switch.md) | A custom document permission guards reads; a config switch turns the package off |
 | [0005](0005-raw-save.md) | Raw saves go through IContentService, with the checks the property editor would have made |
+| [0006](0006-add-an-umbraco-19-line-on-net-11.md) | Add an Umbraco 19 package line on .NET 11 |
+| [0007](0007-tell-library-element-properties-from-block-properties.md) | Tell Library element properties from block properties by the workspace |

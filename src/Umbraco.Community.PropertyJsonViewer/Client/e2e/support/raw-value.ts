@@ -10,6 +10,12 @@ export const TEST_PAGE_ID = "5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a01";
 /** Id (the content key) of the one block in the test page's block list. */
 export const TEST_BLOCK_ID = "5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a06";
 
+/** Key of the block's layout item, which only Umbraco 19 stores (ADR 0006). */
+export const TEST_BLOCK_LAYOUT_ID = "5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a07";
+
+/** Id (the element key) of the Library element the Umbraco 19 sample site seeds, with a `title` property. */
+export const TEST_LIBRARY_ELEMENT_ID = "5a1d9c61-8f0e-4d3c-9b8a-2f7f0d0c1a09";
+
 /** The test page's property aliases. */
 export type TestPageProperty = "heading" | "blocks" | "thirdParty";
 

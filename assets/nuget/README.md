@@ -9,7 +9,8 @@ corrected value straight to the draft.
 
 ## Install
 
-One package line per Umbraco major: `17.x` for Umbraco 17, `18.x` for Umbraco 18.
+One package line per Umbraco major: `17.x` for Umbraco 17, `18.x` for Umbraco 18, `19.x` for Umbraco 19
+(on .NET 11).
 
 ```sh
 # Umbraco 17
@@ -17,9 +18,12 @@ dotnet add package Umbraco.Community.PropertyJsonViewer --version 17.0.0
 
 # Umbraco 18
 dotnet add package Umbraco.Community.PropertyJsonViewer --version 18.0.0
+
+# Umbraco 19
+dotnet add package Umbraco.Community.PropertyJsonViewer --version 19.0.0
 ```
 
-Use the newest version of your line. Without `--version`, the newest overall is the `18.x` line.
+Use the newest version of your line. Without `--version`, the newest overall is the `19.x` line.
 
 ## Quick start
 

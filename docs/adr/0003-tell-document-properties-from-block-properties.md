@@ -1,6 +1,6 @@
 # 0003 Tell document properties from block properties by the property dataset's entity type
 
-Status: accepted (2026-10-12)
+Status: accepted (2026-10-12). Amended by [0007](0007-tell-library-element-properties-from-block-properties.md).
 
 ## Context
 

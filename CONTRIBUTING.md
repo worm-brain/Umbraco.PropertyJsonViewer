@@ -113,7 +113,7 @@ src/
 tests/
   Umbraco.Community.PropertyJsonViewer.Tests/   xUnit v3 tests for the server code
   package-smoke/                                 the packed-package smoke test
-samples/                                  Umbraco 17 and 18 sample sites with seeded test content
+samples/                                  Umbraco 17, 18 and 19 sample sites with seeded test content
 docs/                                     the public documentation
 ```
 
@@ -122,38 +122,42 @@ services and client elements.
 
 ## Prerequisites
 
-- .NET SDK 10 (see `global.json`)
+- .NET SDK 11 (see `global.json`), plus the .NET 10 runtime for the 17 and 18 tests and sites
 - [Bun](https://bun.sh/) for the backoffice client
 - [uv](https://docs.astral.sh/uv/) for the package smoke test only
 
 ## Build and run
 
-The package builds once per Umbraco major (ADR 0001). `dotnet build` targets Umbraco 17;
-`-p:UmbracoMajor=18` targets Umbraco 18. Major-specific code goes only in paired `*.V17.cs` and
-`*.V18.cs` files.
+The package builds once per Umbraco major (ADR 0001, ADR 0006). `dotnet build` targets Umbraco 17;
+`-p:UmbracoMajor=18` targets Umbraco 18 and `-p:UmbracoMajor=19` Umbraco 19 (on .NET 11). Major-specific code
+goes only in paired files named after the earliest major they serve, with a guard listing every major they
+serve: `*.V17.cs` and `*.V18.cs`, and `*.V19.cs` where 19 differs from 17 and 18.
 
 ```sh
 # The backoffice client (its output is gitignored)
 cd src/Umbraco.Community.PropertyJsonViewer/Client && bun install && bun run build
 
-# A sample site: https://localhost:44470/umbraco (17) or https://localhost:44480/umbraco (18)
+# A sample site: https://localhost:44470/umbraco (17), :44480 (18) or :44490 (19)
 dotnet run --project samples/PropertyJsonViewer.Site17
 dotnet run --project samples/PropertyJsonViewer.Site18 -p:UmbracoMajor=18
+dotnet run --project samples/PropertyJsonViewer.Site19 -p:UmbracoMajor=19
 ```
 
 Each sample site runs on one major. A solution build for the other major skips it, and building or
-running it on its own for the other major fails with the switch to use. Both sample sites install
+running it on its own for the other major fails with the switch to use. The sample sites install
 themselves on first run (SQLite) and sign in with `admin@example.com` / `1234567890` (development
 only). They seed a "Raw value test page" with a text box, a block list and a stand-in third-party
-editor, and give Administrators both package permissions. Restart a site after each client build.
+editor, and give Administrators both package permissions; Site19 also seeds a Library element. Restart a site
+after each client build.
 
 ## Test
 
-Run every suite before you commit, for both majors when your change touches Umbraco APIs:
+Run every suite before you commit, for every major when your change touches Umbraco APIs:
 
 ```sh
 dotnet build && dotnet test
 dotnet build -p:UmbracoMajor=18 && dotnet test --solution Umbraco.Community.PropertyJsonViewer.slnx -p:UmbracoMajor=18
+dotnet build -p:UmbracoMajor=19 && dotnet test --solution Umbraco.Community.PropertyJsonViewer.slnx -p:UmbracoMajor=19
 
 cd src/Umbraco.Community.PropertyJsonViewer/Client
 bun run format:check && bun run typecheck && bun run test && bun run build
@@ -163,14 +167,14 @@ Stop any running sample site first: a locked DLL shows up as build errors.
 
 ### End-to-end tests
 
-The Playwright suite in `src/Umbraco.Community.PropertyJsonViewer/Client/e2e` drives the backoffice of both sample
-sites: the property action, the drawer's tabs, raw saves and an accessibility scan. It builds the client and the
-sites, then starts each site on its own port (44474 for Umbraco 17, 44484 for 18), or uses one already running there.
+The Playwright suite in `src/Umbraco.Community.PropertyJsonViewer/Client/e2e` drives the backoffice of every sample
+site: the property action, the drawer's tabs, raw saves and an accessibility scan. It builds the client and the
+sites, then starts each site on its own port (44474 for Umbraco 17, 44484 for 18, 44494 for 19), or uses one already running there.
 
 ```sh
 cd src/Umbraco.Community.PropertyJsonViewer/Client
 bunx playwright install chromium   # once
-bun run e2e                        # both majors; E2E_SITES=17 or E2E_SITES=18 for one
+bun run e2e                        # every major; E2E_SITES=19 (or 17,18) for some
 bun run e2e:report                 # the HTML report of the last run
 ```
 

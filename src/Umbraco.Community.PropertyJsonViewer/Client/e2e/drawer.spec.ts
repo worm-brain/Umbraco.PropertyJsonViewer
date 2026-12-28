@@ -8,6 +8,8 @@ import {
   openTestPage,
   property,
   TEST_BLOCK_ID,
+  TEST_BLOCK_LAYOUT_ID,
+  TEST_LIBRARY_ELEMENT_ID,
   valueText,
 } from "./support/raw-value.js";
 import { expect, test } from "./support/test.js";
@@ -49,15 +51,18 @@ test("the drawer names the property, its variant and its editor", async ({ page 
 });
 
 test.describe("the Stored tab", () => {
-  test("is where the drawer opens, and shows a block list as it is stored", async ({ page }) => {
+  test("is where the drawer opens, and shows a block list as it is stored", async ({ page, site }) => {
     const drawer = await openDrawer(page, "blocks");
 
     const panel = drawer.getByRole("tabpanel", { name: "Stored" });
     await expect(panel).toBeVisible();
     await expect(panel.getByText("Ntext", { exact: true })).toBeVisible();
     const draft = JSON.parse(await valueText(drawer, "Stored draft value"));
-    // Stored, not as the editor holds it: layout items carry only their content key.
-    expect(draft.layout["Umbraco.BlockList"]).toEqual([{ contentKey: TEST_BLOCK_ID }]);
+    // Stored, not as the editor holds it: layout items carry only their keys. Umbraco 19 adds the layout item's
+    // own key, because a Library element can appear more than once in one layout.
+    const layoutItem =
+      site.major >= 19 ? { key: TEST_BLOCK_LAYOUT_ID, contentKey: TEST_BLOCK_ID } : { contentKey: TEST_BLOCK_ID };
+    expect(draft.layout["Umbraco.BlockList"]).toEqual([layoutItem]);
     expect(draft.contentData[0].values[0]).toEqual({ alias: "title", value: "A title inside a block" });
   });
 
@@ -132,4 +137,17 @@ test("a property inside a block has only the Editor tab, and says where its valu
   await expect(drawer.getByRole("tab")).toHaveText(["Editor"]);
   await expect(drawer.getByText(/This property is inside a block, so it has no stored value of its own/)).toBeVisible();
   expect(await valueText(drawer, "Editor value")).toBe("A title inside a block");
+});
+
+test("a property of a Library element has only the Editor tab, and says why", async ({ page, site }) => {
+  test.skip(site.major < 19, "Library elements are new in Umbraco 19");
+  await page.goto(`/umbraco/section/library/workspace/element/edit/${TEST_LIBRARY_ELEMENT_ID}`);
+  await expect(property(page, "title")).toBeVisible({ timeout: 30_000 });
+
+  const drawer = await openDrawer(page, "title");
+
+  await expect(drawer.getByRole("tab")).toHaveText(["Editor"]);
+  await expect(drawer.getByText(/This property belongs to a Library element/)).toBeVisible();
+  await expect(drawer.getByText(/inside a block/)).toHaveCount(0);
+  expect(await valueText(drawer, "Editor value")).toBe("A title in a Library element");
 });

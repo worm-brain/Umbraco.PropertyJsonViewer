@@ -28,9 +28,17 @@
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" />
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
-    <!-- A patched version of an Umbraco transitive dependency (Directory.Packages.props). Remove once Umbraco ships it. -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+
+  <!--
+    Patched versions of Umbraco's transitive dependencies (Directory.Packages.props). Remove once Umbraco ships them.
+    Microsoft.Bcl.Cryptography is pinned on every major, at a version per major; the rest on 17 and 18 only.
+  -->
+  <ItemGroup>
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'">
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
 
@@ -45,7 +53,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Seeded test content is shared by both sample sites. The stand-in third-party editor is copied into each site's wwwroot/App_Plugins/SampleThirdParty: Umbraco's package manifest reader cannot open linked files. -->
+    <!-- Seeded test content is shared by every sample site. The stand-in third-party editor is copied into each site's wwwroot/App_Plugins/SampleThirdParty: Umbraco's package manifest reader cannot open linked files. -->
     <Compile Include="..\Shared\**\*.cs" Link="Shared\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
