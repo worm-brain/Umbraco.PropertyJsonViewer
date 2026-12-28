@@ -6,6 +6,8 @@ released together under one heading.
 
 ## [Unreleased]
 
+## [19.0.0] - 2027-01-01
+
 ### Added
 
 - A `19.x` package line for Umbraco 19, on .NET 11. 19 is a short-term-support release; the 17 and 18 lines are

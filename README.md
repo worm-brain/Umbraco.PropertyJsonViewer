@@ -14,9 +14,6 @@ property editor holds, and, with a second permission, write a corrected value st
 
 ![The Diff tab comparing a block list's stored JSON with the value its editor holds](docs/images/diff-tab.png)
 
-> **Not yet on NuGet.** The first release is being prepared. Until then, build it from source (see
-> [Contributing](CONTRIBUTING.md)).
-
 ## Contents
 
 - [Features](#features)
